@@ -1,0 +1,883 @@
+////////////////////////////////////////////////////////////////////////////////
+// Copyright (c) 1995-2013 Xilinx, Inc.  All rights reserved.
+////////////////////////////////////////////////////////////////////////////////
+//   ____  ____ 
+//  /   /\/   / 
+// /___/  \  /    Vendor: Xilinx 
+// \   \   \/     Version : 14.7
+//  \   \         Application : sch2hdl
+//  /   /         Filename : dongle.vf
+// /___/   /\     Timestamp : 11/23/2025 11:22:41
+// \   \  /  \ 
+//  \___\/\___\ 
+//
+//Command: sch2hdl -intstyle ise -family xc9500xl -verilog E:/ElektroSoft/Xilinx/PROJECTS/Atari_Notator_Dongle/dongle.vf -w E:/ElektroSoft/Xilinx/PROJECTS/Atari_Notator_Dongle/dongle.sch
+//Design Name: dongle
+//Device: xc9500xl
+//Purpose:
+//    This verilog netlist is translated from an ECS schematic.It can be 
+//    synthesized and simulated, but it should not be modified. 
+//
+`timescale 1ns / 1ps
+
+module NOR8_MXILINX_dongle(I0, 
+                           I1, 
+                           I2, 
+                           I3, 
+                           I4, 
+                           I5, 
+                           I6, 
+                           I7, 
+                           O);
+
+    input I0;
+    input I1;
+    input I2;
+    input I3;
+    input I4;
+    input I5;
+    input I6;
+    input I7;
+   output O;
+   
+   wire S0;
+   wire S1;
+   
+   OR4  I_36_110 (.I0(I0), 
+                 .I1(I1), 
+                 .I2(I2), 
+                 .I3(I3), 
+                 .O(S0));
+   OR4  I_36_127 (.I0(I4), 
+                 .I1(I5), 
+                 .I2(I6), 
+                 .I3(I7), 
+                 .O(S1));
+   NOR2  I_36_140 (.I0(S0), 
+                  .I1(S1), 
+                  .O(O));
+endmodule
+`timescale 1ns / 1ps
+
+module FD_MXILINX_dongle(C, 
+                         D, 
+                         Q);
+
+   parameter INIT = 1'b0;
+   
+    input C;
+    input D;
+   output Q;
+   
+   wire XLXN_4;
+   
+   GND  I_36_43 (.G(XLXN_4));
+   FDCP  U0 (.C(C), 
+            .CLR(XLXN_4), 
+            .D(D), 
+            .PRE(XLXN_4), 
+            .Q(Q));
+endmodule
+`timescale 1ns / 1ps
+
+module AND6_MXILINX_dongle(I0, 
+                           I1, 
+                           I2, 
+                           I3, 
+                           I4, 
+                           I5, 
+                           O);
+
+    input I0;
+    input I1;
+    input I2;
+    input I3;
+    input I4;
+    input I5;
+   output O;
+   
+   wire I35;
+   
+   AND3  I_36_69 (.I0(I3), 
+                 .I1(I4), 
+                 .I2(I5), 
+                 .O(I35));
+   AND4  I_36_85 (.I0(I0), 
+                 .I1(I1), 
+                 .I2(I2), 
+                 .I3(I35), 
+                 .O(O));
+endmodule
+`timescale 1ns / 1ps
+
+module AND8_MXILINX_dongle(I0, 
+                           I1, 
+                           I2, 
+                           I3, 
+                           I4, 
+                           I5, 
+                           I6, 
+                           I7, 
+                           O);
+
+    input I0;
+    input I1;
+    input I2;
+    input I3;
+    input I4;
+    input I5;
+    input I6;
+    input I7;
+   output O;
+   
+   wire S0;
+   wire S1;
+   
+   AND4  I_36_110 (.I0(I0), 
+                  .I1(I1), 
+                  .I2(I2), 
+                  .I3(I3), 
+                  .O(S0));
+   AND4  I_36_127 (.I0(I4), 
+                  .I1(I5), 
+                  .I2(I6), 
+                  .I3(I7), 
+                  .O(S1));
+   AND2  I_36_142 (.I0(S0), 
+                  .I1(S1), 
+                  .O(O));
+endmodule
+`timescale 1ns / 1ps
+
+module AND7_MXILINX_dongle(I0, 
+                           I1, 
+                           I2, 
+                           I3, 
+                           I4, 
+                           I5, 
+                           I6, 
+                           O);
+
+    input I0;
+    input I1;
+    input I2;
+    input I3;
+    input I4;
+    input I5;
+    input I6;
+   output O;
+   
+   wire I36;
+   
+   AND4  I_36_69 (.I0(I3), 
+                 .I1(I4), 
+                 .I2(I5), 
+                 .I3(I6), 
+                 .O(I36));
+   AND4  I_36_85 (.I0(I0), 
+                 .I1(I1), 
+                 .I2(I2), 
+                 .I3(I36), 
+                 .O(O));
+endmodule
+`timescale 1ns / 1ps
+
+module AND9_MXILINX_dongle(I0, 
+                           I1, 
+                           I2, 
+                           I3, 
+                           I4, 
+                           I5, 
+                           I6, 
+                           I7, 
+                           I8, 
+                           O);
+
+    input I0;
+    input I1;
+    input I2;
+    input I3;
+    input I4;
+    input I5;
+    input I6;
+    input I7;
+    input I8;
+   output O;
+   
+   wire S0;
+   wire S1;
+   
+   AND4  I_36_110 (.I0(I0), 
+                  .I1(I1), 
+                  .I2(I2), 
+                  .I3(I3), 
+                  .O(S0));
+   AND4  I_36_127 (.I0(I4), 
+                  .I1(I5), 
+                  .I2(I6), 
+                  .I3(I7), 
+                  .O(S1));
+   AND3  I_36_176 (.I0(S0), 
+                  .I1(S1), 
+                  .I2(I8), 
+                  .O(O));
+endmodule
+`timescale 1ns / 1ps
+
+module FDC_MXILINX_dongle(C, 
+                          CLR, 
+                          D, 
+                          Q);
+
+   parameter INIT = 1'b0;
+   
+    input C;
+    input CLR;
+    input D;
+   output Q;
+   
+   wire XLXN_5;
+   
+   GND  I_36_55 (.G(XLXN_5));
+   FDCP  U0 (.C(C), 
+            .CLR(CLR), 
+            .D(D), 
+            .PRE(XLXN_5), 
+            .Q(Q));
+endmodule
+`timescale 1ns / 1ps
+
+module dongle(A1, 
+              A2, 
+              A3, 
+              A4, 
+              A5, 
+              A6, 
+              A7, 
+              A8, 
+              ROM3, 
+              ROM4, 
+              UDS, 
+              D8_OUT, 
+              D9_OUT, 
+              D10_OUT, 
+              D11_OUT, 
+              D12_OUT, 
+              D13_OUT, 
+              D14_OUT, 
+              D15_OUT);
+
+    input A1;
+    input A2;
+    input A3;
+    input A4;
+    input A5;
+    input A6;
+    input A7;
+    input A8;
+    input ROM3;
+    input ROM4;
+    input UDS;
+   output D8_OUT;
+   output D9_OUT;
+   output D10_OUT;
+   output D11_OUT;
+   output D12_OUT;
+   output D13_OUT;
+   output D14_OUT;
+   output D15_OUT;
+   
+   wire D8;
+   wire D9;
+   wire D10;
+   wire D11;
+   wire D12;
+   wire D13;
+   wire D14;
+   wire D15;
+   wire FEEDB1;
+   wire feedb2;
+   wire STER;
+   wire XLXN_24;
+   wire XLXN_27;
+   wire XLXN_47;
+   wire XLXN_53;
+   wire XLXN_60;
+   wire XLXN_64;
+   wire XLXN_68;
+   wire XLXN_79;
+   wire XLXN_86;
+   wire XLXN_129;
+   wire XLXN_170;
+   wire XLXN_173;
+   wire XLXN_179;
+   wire XLXN_180;
+   wire XLXN_183;
+   wire XLXN_188;
+   wire XLXN_192;
+   wire XLXN_196;
+   wire XLXN_206;
+   wire XLXN_208;
+   wire XLXN_417;
+   wire XLXN_418;
+   wire XLXN_422;
+   wire XLXN_427;
+   wire XLXN_430;
+   wire XLXN_435;
+   wire XLXN_445;
+   wire XLXN_448;
+   wire XLXN_459;
+   wire XLXN_460;
+   wire XLXN_461;
+   wire XLXN_462;
+   wire XLXN_463;
+   wire XLXN_464;
+   wire XLXN_465;
+   wire XLXN_491;
+   wire XLXN_501;
+   wire XLXN_503;
+   wire XLXN_504;
+   wire XLXN_505;
+   wire XLXN_506;
+   wire XLXN_507;
+   wire XLXN_508;
+   wire XLXN_510;
+   wire XLXN_541;
+   wire XLXN_547;
+   wire XLXN_548;
+   wire XLXN_549;
+   wire XLXN_550;
+   wire XLXN_551;
+   wire XLXN_552;
+   wire XLXN_553;
+   wire XLXN_579;
+   wire XLXN_586;
+   wire XLXN_587;
+   wire XLXN_588;
+   wire XLXN_589;
+   wire XLXN_590;
+   wire XLXN_591;
+   wire XLXN_592;
+   wire XLXN_621;
+   wire XLXN_627;
+   wire XLXN_629;
+   wire XLXN_630;
+   wire XLXN_631;
+   wire XLXN_632;
+   wire XLXN_633;
+   wire XLXN_683;
+   wire XLXN_685;
+   wire XLXN_686;
+   wire XLXN_687;
+   wire XLXN_688;
+   wire XLXN_689;
+   wire XLXN_690;
+   wire XLXN_740;
+   wire XLXN_741;
+   wire XLXN_742;
+   wire XLXN_744;
+   wire XLXN_745;
+   wire XLXN_758;
+   wire XLXN_759;
+   wire XLXN_761;
+   wire XLXN_762;
+   wire XLXN_763;
+   wire XLXN_764;
+   wire XLXN_775;
+   wire XLXN_776;
+   wire XLXN_777;
+   wire XLXN_778;
+   wire XLXN_779;
+   wire _A2;
+   wire _A4;
+   wire _A8;
+   wire _ROM3;
+   
+   INV  XLXI_3 (.I(A4), 
+               .O(_A4));
+   INV  XLXI_4 (.I(A2), 
+               .O(_A2));
+   INV  XLXI_5 (.I(A8), 
+               .O(_A8));
+   (* HU_SET = "XLXI_6_0" *) 
+   AND8_MXILINX_dongle  XLXI_6 (.I0(A1), 
+                               .I1(_A2), 
+                               .I2(A3), 
+                               .I3(_A4), 
+                               .I4(A5), 
+                               .I5(A6), 
+                               .I6(A7), 
+                               .I7(_A8), 
+                               .O(STER));
+   AND2B1  XLXI_9 (.I0(FEEDB1), 
+                  .I1(UDS), 
+                  .O(XLXN_24));
+   AND2  XLXI_10 (.I0(_ROM3), 
+                 .I1(FEEDB1), 
+                 .O(XLXN_27));
+   (* HU_SET = "XLXI_13_1" *) 
+   FDC_MXILINX_dongle #( .INIT(1'b0) ) XLXI_13 (.C(feedb2), 
+                               .CLR(XLXN_129), 
+                               .D(XLXN_170), 
+                               .Q(D9));
+   AND2B1  XLXI_19 (.I0(D13), 
+                   .I1(A5), 
+                   .O(XLXN_47));
+   AND2  XLXI_20 (.I0(D15), 
+                 .I1(A4), 
+                 .O(XLXN_53));
+   AND3B2  XLXI_21 (.I0(D15), 
+                   .I1(D8), 
+                   .I2(A1), 
+                   .O(XLXN_60));
+   AND3B2  XLXI_22 (.I0(D15), 
+                   .I1(D10), 
+                   .I2(A1), 
+                   .O(XLXN_64));
+   AND3B2  XLXI_23 (.I0(D15), 
+                   .I1(D12), 
+                   .I2(A1), 
+                   .O(XLXN_68));
+   AND3B2  XLXI_26 (.I0(D14), 
+                   .I1(D15), 
+                   .I2(A1), 
+                   .O(XLXN_79));
+   (* HU_SET = "XLXI_27_3" *) 
+   AND6_MXILINX_dongle  XLXI_27 (.I0(D14), 
+                                .I1(D15), 
+                                .I2(D12), 
+                                .I3(D10), 
+                                .I4(D8), 
+                                .I5(A1), 
+                                .O(XLXN_86));
+   (* HU_SET = "XLXI_28_2" *) 
+   FDC_MXILINX_dongle #( .INIT(1'b0) ) XLXI_28 (.C(feedb2), 
+                               .CLR(XLXN_173), 
+                               .D(XLXN_179), 
+                               .Q(D8));
+   AND2B1  XLXI_52 (.I0(D14), 
+                   .I1(A5), 
+                   .O(XLXN_180));
+   AND3B2  XLXI_53 (.I0(D14), 
+                   .I1(D9), 
+                   .I2(A1), 
+                   .O(XLXN_183));
+   AND3B1  XLXI_55 (.I0(D9), 
+                   .I1(D15), 
+                   .I2(A4), 
+                   .O(XLXN_188));
+   AND3B1  XLXI_56 (.I0(D9), 
+                   .I1(D13), 
+                   .I2(A4), 
+                   .O(XLXN_192));
+   AND3B1  XLXI_57 (.I0(D9), 
+                   .I1(D11), 
+                   .I2(A4), 
+                   .O(XLXN_196));
+   AND5B3  XLXI_58 (.I0(D15), 
+                   .I1(D13), 
+                   .I2(D11), 
+                   .I3(D9), 
+                   .I4(A4), 
+                   .O(XLXN_206));
+   (* HU_SET = "XLXI_59_4" *) 
+   AND9_MXILINX_dongle  XLXI_59 (.I0(D14), 
+                                .I1(D15), 
+                                .I2(D12), 
+                                .I3(D13), 
+                                .I4(D10), 
+                                .I5(D11), 
+                                .I6(D8), 
+                                .I7(D9), 
+                                .I8(A1), 
+                                .O(XLXN_208));
+   (* HU_SET = "XLXI_126_5" *) 
+   FD_MXILINX_dongle #( .INIT(1'b0) ) XLXI_126 (.C(feedb2), 
+                               .D(XLXN_418), 
+                               .Q(D11));
+   AND2B1  XLXI_129 (.I0(D15), 
+                    .I1(A5), 
+                    .O(XLXN_417));
+   AND3B2  XLXI_131 (.I0(D10), 
+                    .I1(D8), 
+                    .I2(A1), 
+                    .O(XLXN_422));
+   AND3B2  XLXI_132 (.I0(D12), 
+                    .I1(D8), 
+                    .I2(A1), 
+                    .O(XLXN_427));
+   AND3B2  XLXI_133 (.I0(D14), 
+                    .I1(D8), 
+                    .I2(A1), 
+                    .O(XLXN_430));
+   AND3B1  XLXI_134 (.I0(D8), 
+                    .I1(D15), 
+                    .I2(A4), 
+                    .O(XLXN_435));
+   AND5  XLXI_135 (.I0(D14), 
+                  .I1(D12), 
+                  .I2(D10), 
+                  .I3(D8), 
+                  .I4(A1), 
+                  .O(XLXN_445));
+   (* HU_SET = "XLXI_137_6" *) 
+   AND9_MXILINX_dongle  XLXI_137 (.I0(XLXN_690), 
+                                 .I1(XLXN_689), 
+                                 .I2(XLXN_688), 
+                                 .I3(XLXN_687), 
+                                 .I4(XLXN_686), 
+                                 .I5(XLXN_685), 
+                                 .I6(D8), 
+                                 .I7(XLXN_683), 
+                                 .I8(A4), 
+                                 .O(XLXN_448));
+   AND2B1  XLXI_138 (.I0(D9), 
+                    .I1(A5), 
+                    .O(XLXN_459));
+   AND3B2  XLXI_139 (.I0(D12), 
+                    .I1(D11), 
+                    .I2(A1), 
+                    .O(XLXN_460));
+   AND3B2  XLXI_140 (.I0(D14), 
+                    .I1(D11), 
+                    .I2(A1), 
+                    .O(XLXN_461));
+   AND3B1  XLXI_141 (.I0(D11), 
+                    .I1(D15), 
+                    .I2(A4), 
+                    .O(XLXN_462));
+   AND3B1  XLXI_142 (.I0(D11), 
+                    .I1(D13), 
+                    .I2(A4), 
+                    .O(XLXN_463));
+   AND4B2  XLXI_143 (.I0(D15), 
+                    .I1(D13), 
+                    .I2(D11), 
+                    .I3(A4), 
+                    .O(XLXN_464));
+   (* HU_SET = "XLXI_145_7" *) 
+   FD_MXILINX_dongle #( .INIT(1'b0) ) XLXI_145 (.C(feedb2), 
+                               .D(XLXN_465), 
+                               .Q(D10));
+   (* HU_SET = "XLXI_148_8" *) 
+   AND8_MXILINX_dongle  XLXI_148 (.I0(D14), 
+                                 .I1(D15), 
+                                 .I2(D12), 
+                                 .I3(D13), 
+                                 .I4(D10), 
+                                 .I5(D11), 
+                                 .I6(D8), 
+                                 .I7(A1), 
+                                 .O(XLXN_491));
+   AND2B1  XLXI_149 (.I0(D11), 
+                    .I1(A5), 
+                    .O(XLXN_503));
+   AND3B2  XLXI_150 (.I0(D13), 
+                    .I1(D10), 
+                    .I2(A1), 
+                    .O(XLXN_504));
+   AND3B2  XLXI_151 (.I0(D12), 
+                    .I1(D13), 
+                    .I2(A1), 
+                    .O(XLXN_505));
+   AND3B2  XLXI_152 (.I0(D14), 
+                    .I1(D13), 
+                    .I2(A1), 
+                    .O(XLXN_506));
+   AND3B1  XLXI_153 (.I0(D13), 
+                    .I1(D15), 
+                    .I2(A4), 
+                    .O(XLXN_507));
+   AND3B1  XLXI_154 (.I0(D15), 
+                    .I1(D13), 
+                    .I2(A4), 
+                    .O(XLXN_508));
+   (* HU_SET = "XLXI_155_9" *) 
+   AND7_MXILINX_dongle  XLXI_155 (.I0(D14), 
+                                 .I1(D15), 
+                                 .I2(D12), 
+                                 .I3(D13), 
+                                 .I4(D10), 
+                                 .I5(D8), 
+                                 .I6(A1), 
+                                 .O(XLXN_510));
+   (* HU_SET = "XLXI_157_10" *) 
+   FD_MXILINX_dongle #( .INIT(1'b0) ) XLXI_157 (.C(feedb2), 
+                               .D(XLXN_501), 
+                               .Q(D13));
+   AND2B1  XLXI_160 (.I0(D10), 
+                    .I1(A5), 
+                    .O(XLXN_547));
+   AND3B2  XLXI_161 (.I0(D14), 
+                    .I1(D12), 
+                    .I2(A1), 
+                    .O(XLXN_548));
+   AND3B1  XLXI_162 (.I0(D12), 
+                    .I1(D15), 
+                    .I2(A4), 
+                    .O(XLXN_549));
+   AND3B1  XLXI_163 (.I0(D12), 
+                    .I1(D13), 
+                    .I2(A4), 
+                    .O(XLXN_550));
+   AND3B1  XLXI_164 (.I0(D12), 
+                    .I1(D11), 
+                    .I2(A4), 
+                    .O(XLXN_551));
+   AND3  XLXI_165 (.I0(D14), 
+                  .I1(D12), 
+                  .I2(A1), 
+                  .O(XLXN_552));
+   (* HU_SET = "XLXI_166_11" *) 
+   AND7_MXILINX_dongle  XLXI_166 (.I0(XLXN_745), 
+                                 .I1(XLXN_744), 
+                                 .I2(D12), 
+                                 .I3(XLXN_742), 
+                                 .I4(XLXN_741), 
+                                 .I5(XLXN_740), 
+                                 .I6(A4), 
+                                 .O(XLXN_553));
+   (* HU_SET = "XLXI_168_12" *) 
+   FD_MXILINX_dongle #( .INIT(1'b0) ) XLXI_168 (.C(feedb2), 
+                               .D(XLXN_541), 
+                               .Q(D12));
+   AND2B1  XLXI_171 (.I0(D8), 
+                    .I1(A5), 
+                    .O(XLXN_586));
+   AND3B2  XLXI_172 (.I0(D12), 
+                    .I1(D10), 
+                    .I2(A1), 
+                    .O(XLXN_587));
+   AND3B2  XLXI_173 (.I0(D14), 
+                    .I1(D10), 
+                    .I2(A1), 
+                    .O(XLXN_588));
+   AND3B1  XLXI_174 (.I0(D10), 
+                    .I1(D15), 
+                    .I2(A4), 
+                    .O(XLXN_589));
+   AND3B1  XLXI_175 (.I0(D10), 
+                    .I1(D13), 
+                    .I2(A4), 
+                    .O(XLXN_590));
+   AND4  XLXI_176 (.I0(D14), 
+                  .I1(D12), 
+                  .I2(D10), 
+                  .I3(A1), 
+                  .O(XLXN_591));
+   (* HU_SET = "XLXI_177_13" *) 
+   AND8_MXILINX_dongle  XLXI_177 (.I0(XLXN_764), 
+                                 .I1(XLXN_763), 
+                                 .I2(XLXN_762), 
+                                 .I3(XLXN_761), 
+                                 .I4(D10), 
+                                 .I5(XLXN_759), 
+                                 .I6(XLXN_758), 
+                                 .I7(A4), 
+                                 .O(XLXN_592));
+   (* HU_SET = "XLXI_179_14" *) 
+   FD_MXILINX_dongle #( .INIT(1'b0) ) XLXI_179 (.C(feedb2), 
+                               .D(XLXN_579), 
+                               .Q(D15));
+   AND2B1  XLXI_182 (.I0(D12), 
+                    .I1(A5), 
+                    .O(XLXN_627));
+   AND2  XLXI_183 (.I0(D14), 
+                  .I1(A1), 
+                  .O(XLXN_779));
+   AND3B1  XLXI_184 (.I0(D14), 
+                    .I1(D15), 
+                    .I2(A4), 
+                    .O(XLXN_629));
+   AND3B1  XLXI_185 (.I0(D14), 
+                    .I1(D13), 
+                    .I2(A4), 
+                    .O(XLXN_630));
+   AND3B1  XLXI_186 (.I0(D14), 
+                    .I1(D11), 
+                    .I2(A4), 
+                    .O(XLXN_631));
+   AND3B1  XLXI_187 (.I0(D14), 
+                    .I1(D9), 
+                    .I2(A4), 
+                    .O(XLXN_632));
+   (* HU_SET = "XLXI_188_15" *) 
+   AND6_MXILINX_dongle  XLXI_188 (.I0(D14), 
+                                 .I1(XLXN_778), 
+                                 .I2(XLXN_777), 
+                                 .I3(XLXN_776), 
+                                 .I4(XLXN_775), 
+                                 .I5(A4), 
+                                 .O(XLXN_633));
+   (* HU_SET = "XLXI_190_16" *) 
+   FD_MXILINX_dongle #( .INIT(1'b0) ) XLXI_190 (.C(feedb2), 
+                               .D(XLXN_621), 
+                               .Q(D14));
+   (* HU_SET = "XLXI_193_17" *) 
+   FD_MXILINX_dongle #( .INIT(1'b0) ) XLXI_193 (.C(ROM4), 
+                               .D(STER), 
+                               .Q(FEEDB1));
+   INV  XLXI_213 (.I(ROM3), 
+                 .O(_ROM3));
+   BUFE  XLXI_214 (.E(_ROM3), 
+                  .I(D14), 
+                  .O(D14_OUT));
+   BUFE  XLXI_216 (.E(_ROM3), 
+                  .I(D15), 
+                  .O(D15_OUT));
+   BUFE  XLXI_217 (.E(_ROM3), 
+                  .I(D12), 
+                  .O(D12_OUT));
+   BUFE  XLXI_218 (.E(_ROM3), 
+                  .I(D13), 
+                  .O(D13_OUT));
+   BUFE  XLXI_219 (.E(_ROM3), 
+                  .I(D10), 
+                  .O(D10_OUT));
+   BUFE  XLXI_220 (.E(_ROM3), 
+                  .I(D11), 
+                  .O(D11_OUT));
+   BUFE  XLXI_221 (.E(_ROM3), 
+                  .I(D8), 
+                  .O(D8_OUT));
+   BUFE  XLXI_222 (.E(_ROM3), 
+                  .I(D9), 
+                  .O(D9_OUT));
+   AND4B1  XLXI_223 (.I0(ROM3), 
+                    .I1(A2), 
+                    .I2(A4), 
+                    .I3(FEEDB1), 
+                    .O(XLXN_129));
+   AND4B1  XLXI_224 (.I0(ROM3), 
+                    .I1(A1), 
+                    .I2(A3), 
+                    .I3(FEEDB1), 
+                    .O(XLXN_173));
+   OR2  XLXI_225 (.I0(XLXN_27), 
+                 .I1(XLXN_24), 
+                 .O(feedb2));
+   INV  XLXI_226 (.I(D9), 
+                 .O(XLXN_683));
+   INV  XLXI_227 (.I(D11), 
+                 .O(XLXN_685));
+   INV  XLXI_228 (.I(D10), 
+                 .O(XLXN_686));
+   INV  XLXI_229 (.I(D13), 
+                 .O(XLXN_687));
+   INV  XLXI_230 (.I(D12), 
+                 .O(XLXN_688));
+   INV  XLXI_231 (.I(D15), 
+                 .O(XLXN_689));
+   INV  XLXI_232 (.I(D14), 
+                 .O(XLXN_690));
+   INV  XLXI_235 (.I(D9), 
+                 .O(XLXN_740));
+   INV  XLXI_236 (.I(D11), 
+                 .O(XLXN_741));
+   INV  XLXI_237 (.I(D13), 
+                 .O(XLXN_742));
+   INV  XLXI_238 (.I(D15), 
+                 .O(XLXN_744));
+   INV  XLXI_239 (.I(D14), 
+                 .O(XLXN_745));
+   INV  XLXI_240 (.I(D9), 
+                 .O(XLXN_758));
+   INV  XLXI_241 (.I(D11), 
+                 .O(XLXN_759));
+   INV  XLXI_242 (.I(D13), 
+                 .O(XLXN_761));
+   INV  XLXI_243 (.I(D12), 
+                 .O(XLXN_762));
+   INV  XLXI_244 (.I(D15), 
+                 .O(XLXN_763));
+   INV  XLXI_246 (.I(D14), 
+                 .O(XLXN_764));
+   INV  XLXI_247 (.I(D9), 
+                 .O(XLXN_775));
+   INV  XLXI_248 (.I(D11), 
+                 .O(XLXN_776));
+   INV  XLXI_249 (.I(D13), 
+                 .O(XLXN_777));
+   INV  XLXI_250 (.I(D15), 
+                 .O(XLXN_778));
+   (* HU_SET = "XLXI_251_18" *) 
+   NOR8_MXILINX_dongle  XLXI_251 (.I0(STER), 
+                                 .I1(XLXN_86), 
+                                 .I2(XLXN_79), 
+                                 .I3(XLXN_68), 
+                                 .I4(XLXN_64), 
+                                 .I5(XLXN_60), 
+                                 .I6(XLXN_53), 
+                                 .I7(XLXN_47), 
+                                 .O(XLXN_170));
+   (* HU_SET = "XLXI_252_19" *) 
+   NOR8_MXILINX_dongle  XLXI_252 (.I0(XLXN_208), 
+                                 .I1(STER), 
+                                 .I2(XLXN_206), 
+                                 .I3(XLXN_196), 
+                                 .I4(XLXN_192), 
+                                 .I5(XLXN_188), 
+                                 .I6(XLXN_183), 
+                                 .I7(XLXN_180), 
+                                 .O(XLXN_179));
+   (* HU_SET = "XLXI_253_20" *) 
+   NOR8_MXILINX_dongle  XLXI_253 (.I0(XLXN_448), 
+                                 .I1(STER), 
+                                 .I2(XLXN_445), 
+                                 .I3(XLXN_435), 
+                                 .I4(XLXN_430), 
+                                 .I5(XLXN_427), 
+                                 .I6(XLXN_422), 
+                                 .I7(XLXN_417), 
+                                 .O(XLXN_418));
+   (* HU_SET = "XLXI_254_21" *) 
+   NOR8_MXILINX_dongle  XLXI_254 (.I0(XLXN_491), 
+                                 .I1(STER), 
+                                 .I2(XLXN_464), 
+                                 .I3(XLXN_463), 
+                                 .I4(XLXN_462), 
+                                 .I5(XLXN_461), 
+                                 .I6(XLXN_460), 
+                                 .I7(XLXN_459), 
+                                 .O(XLXN_465));
+   (* HU_SET = "XLXI_255_22" *) 
+   NOR8_MXILINX_dongle  XLXI_255 (.I0(STER), 
+                                 .I1(XLXN_510), 
+                                 .I2(XLXN_508), 
+                                 .I3(XLXN_507), 
+                                 .I4(XLXN_506), 
+                                 .I5(XLXN_505), 
+                                 .I6(XLXN_504), 
+                                 .I7(XLXN_503), 
+                                 .O(XLXN_501));
+   (* HU_SET = "XLXI_256_23" *) 
+   NOR8_MXILINX_dongle  XLXI_256 (.I0(STER), 
+                                 .I1(XLXN_553), 
+                                 .I2(XLXN_552), 
+                                 .I3(XLXN_551), 
+                                 .I4(XLXN_550), 
+                                 .I5(XLXN_549), 
+                                 .I6(XLXN_548), 
+                                 .I7(XLXN_547), 
+                                 .O(XLXN_541));
+   (* HU_SET = "XLXI_257_24" *) 
+   NOR8_MXILINX_dongle  XLXI_257 (.I0(STER), 
+                                 .I1(XLXN_592), 
+                                 .I2(XLXN_591), 
+                                 .I3(XLXN_590), 
+                                 .I4(XLXN_589), 
+                                 .I5(XLXN_588), 
+                                 .I6(XLXN_587), 
+                                 .I7(XLXN_586), 
+                                 .O(XLXN_579));
+   (* HU_SET = "XLXI_258_25" *) 
+   NOR8_MXILINX_dongle  XLXI_258 (.I0(STER), 
+                                 .I1(XLXN_633), 
+                                 .I2(XLXN_632), 
+                                 .I3(XLXN_631), 
+                                 .I4(XLXN_630), 
+                                 .I5(XLXN_629), 
+                                 .I6(XLXN_779), 
+                                 .I7(XLXN_627), 
+                                 .O(XLXN_621));
+endmodule
