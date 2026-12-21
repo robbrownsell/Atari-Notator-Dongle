@@ -1,5 +1,5 @@
 Item,References,Quantity,Board value,Footprint/package,Description / known requirements,Exact manufacturer part number,Assembly status,Open issues
-1,IC1,1,XC9536,SQFP-S-10X10-44 / VQ44,36-macrocell Xilinx CPLD; board attribute lists XC9536-15VQG44C; JEDEC targets XC9536XL-7-VQ44,UNRESOLVED - DO NOT ORDER,HOLD,Resolve exact compatible device/package and confirm 3.3 V operation/programming compatibility
+1,IC1,1,XC9536,SQFP-S-10X10-44 / VQ44,36-macrocell Xilinx CPLD; board attribute lists XC9536-15VQG44C; JEDEC targets XC9536XL-7-VQ44,UNRESOLVED - DO NOT ORDER,HOLD,Resolve exact compatible device/package and confirm 3.3 V operation/programming compatibility; locate matching ISE fitter/package-pin report to verify JEDEC signal-to-pad assignments
 2,IC3,1,AMS1117 3v3,SOT223,3.3 V adjustable LDO regulator; schematic/board specify AMS1117 3v3,UNSPECIFIED,VERIFY,Select an exact regulator with the correct SOT223 pinout and electrical/thermal requirements
 3,C3,1,47u,SMC_D,Polarized tantalum capacitor; PCB pad polarity marked; voltage rating unspecified,UNSPECIFIED,VERIFY,Determine required voltage rating and suitable tantalum part
 4,C4,1,22u,SMC_D,Polarized tantalum capacitor; PCB pad polarity marked; voltage rating unspecified,UNSPECIFIED,VERIFY,Determine required voltage rating and suitable tantalum part
