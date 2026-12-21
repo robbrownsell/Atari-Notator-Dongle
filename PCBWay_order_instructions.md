@@ -71,6 +71,23 @@ Work through these items before treating the assembly files as production-ready.
 - [ ] If the source files disagree, identify which artifact is authoritative and document a verified correction path. Do not edit the JEDEC or select a substitute without validating the design and programming compatibility.
 - [ ] Update the BOM with the exact manufacturer part number and attach or cite the evidence used to resolve the mismatch.
 
+#### JEDEC-to-PCB pin assignment — blocking
+
+A file-level cross-check found that the top-level interface in `n_dongle.vf` (inputs A1–A8, ROM3, ROM4, UDS; outputs D8–D15) uses the same signal names as the PCB nets. The PCB routes those signals to these VQ44 package pads:
+
+| Signals | PCB package pads |
+|---|---|
+| A1–A4 | 39, 40, 41, 42 |
+| A5–A8 | 5, 6, 7, 8 |
+| ROM3, ROM4, UDS | 3, 2, 38 |
+| D8–D15 | 28, 12, 19, 13, 20, 21, 30, 32 |
+
+This confirms the board routing and the logic netlist's named interface agree; it **does not** prove the JEDEC assigns each named signal to the corresponding package pad. The `.vf` contains no package-pin constraints, and the `notator_dongle.equ` 1–24 pin listing is not a VQ44 pin-assignment report.
+
+- [ ] Locate the Xilinx ISE project and its implementation outputs. Search backups or the original development machine for the project path recorded in the `.vf` header: `E:/ElektroSoft/Xilinx/PROJECTS/Atari_Notator_Dongle/` (the generated design is named `dongle`).
+- [ ] Look for the matching ISE project (`*.xise`), user constraints (`*.ucf`), fitter report (`*.rpt`), and package-pin report (`*.pad` or equivalent). Keep the reports with the exact project/build that produced `notator_dongle_xilinx.jed`.
+- [ ] Confirm from that report that every signal above is assigned to the listed VQ44 pad, and that the report targets `XC9536XL-7-VQ44`. If the report cannot be found, the existing JEDEC-to-PCB pin assignment remains unverified; do not infer it from the `.vf` or the JEDEC device header alone.
+
 ### 2. Complete and verify the BOM
 
 - [ ] Identify exact manufacturer part numbers for IC3, C3, C4, C10, and C11, including regulator variant and capacitor voltage ratings; confirm all package sizes and pinouts match the PCB footprints.
@@ -96,6 +113,7 @@ Work through these items before treating the assembly files as production-ready.
 ### 5. Confirm CPLD programming and final release
 
 - [ ] Resolve the CPLD identity first. The JEDEC header targets `XC9536XL-7-VQ44`; the schematic/board attribute instead specifies `XC9536-15VQG44C`. Do not program or order a part until the exact device, 3.3 V compatibility, footprint/pinout, and JEDEC support are confirmed against authoritative device documentation.
+- [ ] Complete the JEDEC-to-PCB pin-assignment check above using the matching ISE fitter/package-pin report. The board and `.vf` interface names match, but the JEDEC's actual signal-to-pad assignments have not been verified.
 - [ ] Qualify a specific JTAG programmer, adapter, and software version for that exact device and JEDEC. Record the programmer model, software/host version, supported-device evidence, any device settings, and a successful program-and-verify result. Do not assume a generic cable or an unverified tool supports this target.
 - [ ] Use the schematic's JP1 signal mapping when preparing a cable: pin 1 TDI, pin 2 TMS, pin 3 TCK, pin 4 GND, and pin 5 TDO. JP1 has no target-voltage/reference pin; confirm safe JTAG I/O levels and power the board through its intended supply. Do not apply programmer power to the header.
 - [ ] Ask PCBWay in writing whether it can source and assemble the resolved CPLD and program it from this JEDEC using a compatible setup. The current record confirms only that bare-board fabrication excludes assembly/programming; PCBWay assembly programming is unconfirmed. If PCBWay cannot confirm programming, assign programming and functional testing after assembly to a named owner.
@@ -104,4 +122,4 @@ Work through these items before treating the assembly files as production-ready.
 
 #### Current release status
 
-The repository does not contain evidence resolving the CPLD mismatch, qualifying a programmer/toolchain, or confirming PCBWay assembly programming. It also contains no recorded test of assembled hardware on Atari ST hardware/software. Therefore programming, assembly release, and production release remain **BLOCKED**; the draft BOM and placement files are not approved production data. The schematic-derived JP1 pin mapping above is a file inspection only, not a verified physical cable orientation or programming test.
+The repository does not contain the Xilinx ISE fitter/package-pin report needed to verify the JEDEC's signal-to-pad assignments. The board routing and `.vf` logical interface agree by signal name, but the JEDEC-to-PCB mapping and CPLD mismatch remain unresolved. The repository also lacks a qualified programmer/toolchain, confirmation of PCBWay assembly programming, and a recorded test of assembled hardware on Atari ST hardware/software. Therefore programming, assembly release, and production release remain **BLOCKED**; the draft BOM and placement files are not approved production data. The schematic-derived JP1 pin mapping above is a file inspection only, not a verified physical cable orientation or programming test.
