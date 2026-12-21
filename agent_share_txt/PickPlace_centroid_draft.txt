@@ -1,0 +1,8 @@
+Designator,Value,Package,Side,X_mm,Y_mm,Rotation_deg_Eagle,Mounting,Notes
+IC1,XC9536,SQFP-S-10X10-44 / VQ44,Top,29.21000,46.89475,315,SMD,VERIFY exact CPLD device and pin/package compatibility before assembly
+IC3,AMS1117 3v3,SOT223,Top,35.94100,26.79700,270,SMD,Verify exact regulator and package pinout
+C3,47u,SMC_D,Top,35.87750,20.09775,180,SMD,Polarized tantalum; validate pad-1 polarity/orientation
+C4,22u,SMC_D,Top,35.90925,33.52800,180,SMD,Polarized tantalum; validate pad-1 polarity/orientation
+C10,10u,SMC_B,Bottom,29.17825,45.75175,180,SMD,Mirrored Eagle rotation MR180; polarized tantalum; verify bottom-side orientation
+C11,100n,C0805,Bottom,29.24175,48.67275,180,SMD,Mirrored Eagle rotation MR180; verify bottom-side orientation
+JP1,XJTAG,1X05,Top,27.30500,24.25700,270,THT,Header footprint; exclude from SMT placement if not assembling THT parts
